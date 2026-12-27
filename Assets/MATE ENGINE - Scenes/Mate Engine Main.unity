@@ -177750,7 +177750,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   autoStartToggle: {fileID: 486890315}
   checkmarkText: {fileID: 0}
-  runKeyName: MateEngineLite
+  runKeyName: TianyiDesk
   commandLineArgs: 
 --- !u!1 &8536327945389812347
 GameObject:

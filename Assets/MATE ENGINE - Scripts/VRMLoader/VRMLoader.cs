@@ -22,7 +22,14 @@ public class VRMLoader : MonoBehaviour
     void Start()
     {
         var saved = SaveLoadHandler.Instance?.data?.selectedModelPath;
-        if (IsVrm(saved)) LoadVRM(saved);
+        if (IsVrm(saved))
+        {
+            LoadVRM(saved);
+            return;
+        }
+        // The optional companion model is licensed separately and remains an external VRM.
+        var bundled = Path.Combine(Application.dataPath, "..", "Models", "LuoTianyi-V4-VRM.vrm");
+        if (IsVrm(bundled)) LoadVRM(Path.GetFullPath(bundled));
     }
 
     private static bool IsVrm(string path) =>

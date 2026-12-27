@@ -12,7 +12,7 @@ public class SystemStartHandler : MonoBehaviour
     public TMP_Text checkmarkText;
 
     [Header("Settings")]
-    public string runKeyName = "MateEngineLite";
+    public string runKeyName = "TianyiDesk";
     public string commandLineArgs = "";
 
     private bool _isApplyingUI;
