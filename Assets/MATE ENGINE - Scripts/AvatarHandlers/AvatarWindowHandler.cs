@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -240,12 +240,6 @@ public class AvatarWindowHandler : MonoBehaviour
             else FollowSnapped(true);
         }
         else if (!controller.isDragging && snappedHWND != IntPtr.Zero) FollowSnapped(false);
-        if (animator.GetBool("isBigScreenAlarm"))
-        {
-            if (isWindowSitNow) animator.SetBool("isWindowSit", false);
-            ClearSnapAndHide();
-        }
-
         if (snappedHWND != IntPtr.Zero && _postSettleRecalib)
         {
             if (_postSettleFrames > 0) _postSettleFrames--;

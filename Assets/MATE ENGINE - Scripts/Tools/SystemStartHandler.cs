@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,7 +12,7 @@ public class SystemStartHandler : MonoBehaviour
     public TMP_Text checkmarkText;
 
     [Header("Settings")]
-    public string runKeyName = "MateEngine";
+    public string runKeyName = "MateEngineLite";
     public string commandLineArgs = "";
 
     private bool _isApplyingUI;

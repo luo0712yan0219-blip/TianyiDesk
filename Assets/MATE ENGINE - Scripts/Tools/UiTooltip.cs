@@ -32,7 +32,7 @@ public class UiTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public float expandBottom = 0f;
     public bool drawHoverGizmos = true;
 
-    static LLMUnitySamples.Bubble activeBubble;
+    static MateUI.Bubble activeBubble;
     static UiTooltip owner;
 
     Canvas rootCanvas;
@@ -120,7 +120,7 @@ public class UiTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         if (owner != null && owner != this) owner.HideTooltip();
         HideTooltip();
 
-        var ui = new LLMUnitySamples.BubbleUI
+        var ui = new MateUI.BubbleUI
         {
             sprite = bubbleSprite,
             font = font,
@@ -135,7 +135,7 @@ public class UiTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             bubbleHeight = -1
         };
 
-        activeBubble = new LLMUnitySamples.Bubble(containerRT, ui, "UiTooltip", "");
+        activeBubble = new MateUI.Bubble(containerRT, ui, "UiTooltip", "");
         var img = activeBubble.GetOuterRectTransform().GetComponent<Image>();
         if (img != null)
         {

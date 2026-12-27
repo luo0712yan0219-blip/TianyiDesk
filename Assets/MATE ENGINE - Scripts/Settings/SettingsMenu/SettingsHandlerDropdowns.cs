@@ -6,7 +6,6 @@ using System.Collections.Generic;
 public class SettingsHandlerDropdowns : MonoBehaviour
 {
     public TMP_Dropdown graphicsDropdown;
-    public TMP_Dropdown contextLengthDropdown;
 
     [System.Serializable]
     public class ParticleThemeEntry
@@ -19,10 +18,6 @@ public class SettingsHandlerDropdowns : MonoBehaviour
     public TMP_Dropdown particleDropdown;
     public List<ParticleThemeEntry> particleThemes = new List<ParticleThemeEntry>();
 
-    public LLMUnity.LLM llm;
-
-    private readonly int[] contextOptions = { 2048, 4096, 8192, 16384, 32768 };
-
     void Start()
     {
         if (graphicsDropdown != null)
@@ -30,15 +25,6 @@ public class SettingsHandlerDropdowns : MonoBehaviour
             graphicsDropdown.ClearOptions();
             graphicsDropdown.AddOptions(new List<string> { "ULTRA", "VERY HIGH", "HIGH", "NORMAL", "LOW" });
             graphicsDropdown.onValueChanged.AddListener(OnGraphicsChanged);
-        }
-
-        if (contextLengthDropdown != null)
-        {
-            contextLengthDropdown.ClearOptions();
-            var labels = new List<string>();
-            foreach (int c in contextOptions) labels.Add($"{c / 1024}K");
-            contextLengthDropdown.AddOptions(labels);
-            contextLengthDropdown.onValueChanged.AddListener(OnContextChanged);
         }
 
         if (particleDropdown != null)
@@ -89,25 +75,12 @@ public class SettingsHandlerDropdowns : MonoBehaviour
         SaveLoadHandler.Instance.SaveToDisk();
     }
 
-    void OnContextChanged(int index)
-    {
-        if (llm != null) llm.contextSize = contextOptions[index];
-        SaveLoadHandler.Instance.data.contextLength = contextOptions[index];
-        SaveLoadHandler.Instance.SaveToDisk();
-    }
-
     public void LoadSettings()
     {
         var data = SaveLoadHandler.Instance.data;
 
         graphicsDropdown?.SetValueWithoutNotify(data.graphicsQualityLevel);
         QualitySettings.SetQualityLevel(data.graphicsQualityLevel, true);
-
-        int currentContext = data.contextLength > 0 ? data.contextLength : 4096;
-        int index = System.Array.IndexOf(contextOptions, currentContext);
-        if (index < 0) index = 1;
-        contextLengthDropdown?.SetValueWithoutNotify(index);
-        if (llm != null) llm.contextSize = contextOptions[index];
 
         if (particleDropdown != null) BuildParticleDropdown();
     }
@@ -118,13 +91,6 @@ public class SettingsHandlerDropdowns : MonoBehaviour
 
         data.graphicsQualityLevel = graphicsDropdown?.value ?? data.graphicsQualityLevel;
         QualitySettings.SetQualityLevel(data.graphicsQualityLevel, true);
-
-        if (contextLengthDropdown != null)
-        {
-            int index = contextLengthDropdown.value;
-            data.contextLength = contextOptions[index];
-            if (llm != null) llm.contextSize = data.contextLength;
-        }
 
         if (particleDropdown != null)
         {
@@ -141,11 +107,6 @@ public class SettingsHandlerDropdowns : MonoBehaviour
         graphicsDropdown?.SetValueWithoutNotify(1);
         QualitySettings.SetQualityLevel(1, true);
         SaveLoadHandler.Instance.data.graphicsQualityLevel = 1;
-
-        int defaultIndex = 1;
-        contextLengthDropdown?.SetValueWithoutNotify(defaultIndex);
-        SaveLoadHandler.Instance.data.contextLength = contextOptions[defaultIndex];
-        if (llm != null) llm.contextSize = contextOptions[defaultIndex];
 
         SaveLoadHandler.Instance.data.selectedParticleTheme = "Standard";
         if (particleDropdown != null) BuildParticleDropdown();

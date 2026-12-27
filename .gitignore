@@ -88,3 +88,12 @@ Assets/AssetStoreTools*
 Assets/Example Avatar - USED FOR MATE ENGINE
 ProjectSettings/Packages
 UserSettings/Layouts
+
+# TianyiDesk local-only files
+*.vrm
+*.pmx
+*.vmd
+*.pfx
+*.p12
+*.env
+UserSettings/

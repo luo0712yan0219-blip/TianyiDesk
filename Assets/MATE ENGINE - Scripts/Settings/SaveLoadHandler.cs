@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
@@ -10,15 +10,7 @@ public class SaveLoadHandler : MonoBehaviour
 
     public SettingsData data;
 
-    // Multi-Instance Variablen
-    private static string fileName = "settings.json";
-    private static string customDataDir = null;
-
-    private string BaseDir => string.IsNullOrEmpty(customDataDir)
-        ? Application.persistentDataPath
-        : Path.Combine(Application.persistentDataPath, customDataDir);
-
-    private string FilePath => Path.Combine(BaseDir, fileName);
+    private string FilePath => Path.Combine(Application.persistentDataPath, "settings.json");
 
     private void Awake()
     {
@@ -30,17 +22,6 @@ public class SaveLoadHandler : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        // Kommandozeilen-Argumente lesen
-        var args = Environment.GetCommandLineArgs();
-        for (int i = 0; i < args.Length; i++)
-        {
-            if (args[i].Equals("--savefile", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
-                fileName = args[i + 1].Trim('"');
-
-            if (args[i].Equals("--datadir", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
-                customDataDir = args[i + 1].Trim('"');
-        }
 
         LoadFromDisk();
         ApplyAllSettingsToAllAvatars();
@@ -141,11 +122,9 @@ public class SaveLoadHandler : MonoBehaviour
         public float uiHueShift = 0f;
         public float uiSaturation = 1.0f;
 
-        public bool enableDiscordRPC = true;
 
         public bool tutorialDone = false;
 
-        public string selectedLocaleCode = "en";
         public bool enableIK = true;
 
         public int bigScreenScreenSaverTimeoutIndex = 0;
@@ -157,7 +136,6 @@ public class SaveLoadHandler : MonoBehaviour
         public Dictionary<string, float> lightHues = new();
         public Dictionary<string, bool> groupToggles = new();
 
-        public Dictionary<string, bool> modStates = new();
         public int graphicsQualityLevel = 1;
         public Dictionary<string, bool> accessoryStates = new();
 
@@ -165,61 +143,21 @@ public class SaveLoadHandler : MonoBehaviour
         public bool enableRandomMessages = false;
 
         public string selectedModelPath = "";
-        public int contextLength = 4096;
         public bool enableHusbandoMode = false;
         public bool enableAutoMemoryTrim = false;
 
         public int settingsVersion = 0;
-        public bool alarmsEnabled = true;
-        public bool enableMinecraftMessages = false;
 
         public string selectedParticleTheme = "Standard";
         public bool enableFeedSystem = false;
-        public bool enableRandomAvatar = false;
 
         public bool enableLocomotion = false;
 
-
-        //ALARM
-        [Serializable]
-        public class AlarmEntry
-        {
-            public string id;
-            public bool enabled;
-            public int hour;
-            public int minute;
-            public byte daysMask;
-            public string text;
-            public long lastTriggeredUnixMinute;
-        }
-
-        public List<AlarmEntry> alarms = new List<AlarmEntry>();
-
-        //Timer
-        [Serializable]
-        public class TimerEntry
-        {
-            public string id;
-            public bool enabled;
-            public int hours;
-            public int minutes;
-            public int presetSeconds;
-            public bool running;
-            public long targetUnix;
-            public string text;
-        }
-
-        public List<TimerEntry> timers = new List<TimerEntry>();
-
-
     }
-    //ALARM
     void MigrateAfterLoad()
     {
-        if (data.timers == null) data.timers = new List<SettingsData.TimerEntry>();
-        if (string.IsNullOrEmpty(data.selectedParticleTheme)) data.selectedParticleTheme = "Standard";
         if (data == null) data = new SettingsData();
-        if (data.alarms == null) data.alarms = new List<SettingsData.AlarmEntry>();
+        if (string.IsNullOrEmpty(data.selectedParticleTheme)) data.selectedParticleTheme = "Standard";
         if (data.settingsVersion < 1)
         {
             data.settingsVersion = 1;

@@ -1,7 +1,6 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-using LLMUnity;
 
 
 #if UNITY_EDITOR
@@ -17,7 +16,6 @@ public class KeyBindHandler : MonoBehaviour
         public KeyCode key = KeyCode.None;
         public AudioSource toggleOnSound;
         public AudioSource toggleOffSound;
-        public bool unloadLLMOnToggleOff = false;
         public bool waitForKey = false;
     }
 
@@ -51,11 +49,6 @@ public class KeyBindHandler : MonoBehaviour
                 {
                     if (bind.toggleOffSound != null)
                         bind.toggleOffSound.Play();
-
-                    if (bind.unloadLLMOnToggleOff)
-                    {
-                        // FindObjectOfType<LLM>()?.Unload(); // Update in MateEngine 1.8.0 Or Later
-                    }
                 }
             }
         }
@@ -80,7 +73,6 @@ public class KeyBindHandlerEditor : Editor
             entry.target = (GameObject)EditorGUILayout.ObjectField("Target Object", entry.target, typeof(GameObject), true);
             entry.toggleOnSound = (AudioSource)EditorGUILayout.ObjectField("Toggle ON Sound", entry.toggleOnSound, typeof(AudioSource), true);
             entry.toggleOffSound = (AudioSource)EditorGUILayout.ObjectField("Toggle OFF Sound", entry.toggleOffSound, typeof(AudioSource), true);
-            entry.unloadLLMOnToggleOff = EditorGUILayout.Toggle("Unload LLM on Toggle OFF", entry.unloadLLMOnToggleOff);
 
             EditorGUILayout.BeginHorizontal();
             entry.key = (KeyCode)EditorGUILayout.EnumPopup("Key", entry.key);

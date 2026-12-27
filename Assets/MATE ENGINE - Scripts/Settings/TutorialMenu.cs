@@ -15,9 +15,6 @@ public class TutorialMenu : MonoBehaviour
     public Button backButton;
     public Button finishButton;
 
-    [Tooltip("Shared language dropdown shown only if the current step requires it")]
-    public TMP_Dropdown languageDropdown;
-
     [Tooltip("Optional: Root GameObject for the tutorial UI (disabled in editor, enabled at runtime)")]
     public GameObject tutorialRoot;
 
@@ -45,9 +42,6 @@ public class TutorialMenu : MonoBehaviour
         public bool showNextButton = false;
         public bool showBackButton = false;
         public bool showFinishButton = false;
-
-        [Tooltip("Show the shared language dropdown in this step")]
-        public bool showLanguageDropdown = false;
     }
 
     private void Start()
@@ -109,11 +103,6 @@ public class TutorialMenu : MonoBehaviour
         if (nextButton) nextButton.gameObject.SetActive(step.showNextButton);
         if (backButton) backButton.gameObject.SetActive(step.showBackButton);
         if (finishButton) finishButton.gameObject.SetActive(step.showFinishButton);
-
-        if (languageDropdown != null && languageDropdown.gameObject.activeSelf != step.showLanguageDropdown)
-        {
-            languageDropdown.gameObject.SetActive(step.showLanguageDropdown);
-        }
     }
 
     private void SetTitle(string value)

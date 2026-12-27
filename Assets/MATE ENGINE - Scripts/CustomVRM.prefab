@@ -19,7 +19,6 @@ GameObject:
   - component: {fileID: 519848802782271312}
   - component: {fileID: 4771289125681901212}
   - component: {fileID: 76249201430738456}
-  - component: {fileID: 6905094604719294301}
   - component: {fileID: 4079053654502202322}
   m_Layer: 0
   m_Name: CustomVRM
@@ -275,11 +274,7 @@ MonoBehaviour:
     faceAnimationState: 
     faceAnimationLayer: 
     faceAnimationParameter: 
-    enableHoverObject: 1
-    bindHoverObjectToBone: 1
     enableLayeredSound: 1
-    hoverObject: {fileID: 0}
-    despawnAfterSeconds: 5
     layeredVoiceClips:
     - {fileID: 8300000, guid: ee7b0dec8553beb4eacbb5f58af5f11a, type: 3}
     - {fileID: 8300000, guid: 51a92dec7c8611242b5a22937e68feb0, type: 3}
@@ -325,11 +320,7 @@ MonoBehaviour:
     faceAnimationState: 
     faceAnimationLayer: 
     faceAnimationParameter: 
-    enableHoverObject: 0
-    bindHoverObjectToBone: 0
     enableLayeredSound: 0
-    hoverObject: {fileID: 0}
-    despawnAfterSeconds: 5
     layeredVoiceClips: []
     wasHovering: 0
     bone: {fileID: 0}
@@ -372,11 +363,7 @@ MonoBehaviour:
     faceAnimationState: 
     faceAnimationLayer: 
     faceAnimationParameter: 
-    enableHoverObject: 0
-    bindHoverObjectToBone: 0
     enableLayeredSound: 0
-    hoverObject: {fileID: 0}
-    despawnAfterSeconds: 5
     layeredVoiceClips: []
     wasHovering: 0
     bone: {fileID: 0}
@@ -419,11 +406,7 @@ MonoBehaviour:
     faceAnimationState: 
     faceAnimationLayer: 
     faceAnimationParameter: 
-    enableHoverObject: 0
-    bindHoverObjectToBone: 0
     enableLayeredSound: 0
-    hoverObject: {fileID: 0}
-    despawnAfterSeconds: 5
     layeredVoiceClips: []
     wasHovering: 0
     bone: {fileID: 0}
@@ -489,28 +472,6 @@ MonoBehaviour:
   avatarAnimator: {fileID: 5500079421849817615}
   showDebugGizmos: 1
   enableHandHolding: 1
---- !u!114 &6905094604719294301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1521260177614848592}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8747025db6c27a94c88a9d796bf055ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  chibiArmatureScale: {x: 0.6, y: 0.6, z: 0.6}
-  chibiHeadScale: {x: 2, y: 2, z: 2}
-  chibiUpperLegScale: {x: 0.6, y: 0.6, z: 0.6}
-  audioSource: {fileID: 0}
-  chibiEnterSounds:
-  - {fileID: 8300000, guid: dda77c5cbb241e049bc4f40abfdf181b, type: 3}
-  chibiExitSounds:
-  - {fileID: 8300000, guid: af7b961a19df09d41bd6114009ee5a0a, type: 3}
-  particleEffectObject: {fileID: 0}
-  particleDuration: 4
 --- !u!114 &4079053654502202322
 MonoBehaviour:
   m_ObjectHideFlags: 0

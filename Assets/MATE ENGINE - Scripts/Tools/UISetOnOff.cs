@@ -61,12 +61,6 @@ public class UISetOnOff : MonoBehaviour
             handler.ToggleBigScreenFromUI();
     }
 
-    public void ToggleChibiMode()
-    {
-        foreach (var chibi in GameObject.FindObjectsByType<ChibiToggle>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
-            chibi.ToggleChibiMode();
-    }
-
     public void CloseApp()
     {
 #if UNITY_EDITOR

@@ -384,7 +384,7 @@ public class AvatarFoodController : MonoBehaviour
     {
         if (!loader) loader = FindFirstObjectByType<VRMLoader>();
         GameObject root = null;
-        if (loader) root = loader.GetCurrentModel() != null ? loader.GetCurrentModel() : loader.mainModel;
+        if (loader) root = loader.GetCurrentModel();
         if (!root)
         {
             var any = GameObject.FindObjectsByType<Animator>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(a => a && a.isActiveAndEnabled);

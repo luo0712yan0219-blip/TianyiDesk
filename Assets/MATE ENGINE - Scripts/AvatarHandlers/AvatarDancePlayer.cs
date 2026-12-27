@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -48,7 +48,6 @@ namespace CustomDancePlayer
 
         [Header("Sources")]
         public string streamingSubfolder = "CustomDances";
-        public string modsFolderName = "Mods";
 
         [Header("Sync")]
         public bool enableSync = true;
@@ -444,10 +443,6 @@ namespace CustomDancePlayer
             string streamDir = Path.Combine(Application.streamingAssetsPath, streamingSubfolder);
             if (Directory.Exists(streamDir)) files.AddRange(Directory.GetFiles(streamDir, "*", SearchOption.AllDirectories));
 
-            string modsDir = Path.Combine(Application.persistentDataPath, modsFolderName);
-            Directory.CreateDirectory(modsDir);
-            files.AddRange(Directory.GetFiles(modsDir, "*", SearchOption.AllDirectories));
-
             for (int i = 0; i < files.Count; i++)
             {
                 string f = files[i];
@@ -457,7 +452,7 @@ namespace CustomDancePlayer
                 if (ext.Equals(".unity3d", StringComparison.OrdinalIgnoreCase))
                     TryAddUnity3D(f);
                 else if (ext.Equals(".me", StringComparison.OrdinalIgnoreCase))
-                    TryAddME(f);
+                    TryAddDanceArchive(f);
             }
 
             entries.Sort((a, b) => string.Compare(a.id, b.id, StringComparison.OrdinalIgnoreCase));
@@ -466,7 +461,6 @@ namespace CustomDancePlayer
         void TryAddUnity3D(string path)
         {
             string id = Path.GetFileNameWithoutExtension(path);
-            if (!IsModEnabled(id)) return;
             if (byId.ContainsKey(id)) return;
 
             var e = new DanceEntry
@@ -485,10 +479,9 @@ namespace CustomDancePlayer
             byId[id] = e;
         }
 
-        void TryAddME(string mePath)
+        void TryAddDanceArchive(string mePath)
         {
             string id = Path.GetFileNameWithoutExtension(mePath);
-            if (!IsModEnabled(id)) return;
             if (byId.ContainsKey(id)) return;
 
             string cacheRoot = Path.Combine(Application.temporaryCachePath, "ME_Cache");
@@ -986,13 +979,6 @@ namespace CustomDancePlayer
             return -1;
         }
 
-        bool IsModEnabled(string id)
-        {
-            if (SaveLoadHandler.Instance == null || SaveLoadHandler.Instance.data == null) return true;
-            if (SaveLoadHandler.Instance.data.modStates.TryGetValue(id, out var on)) return on;
-            return true;
-        }
-
         IEnumerator Poll()
         {
             var wait = new WaitForSecondsRealtime(pollInterval);
@@ -1279,27 +1265,6 @@ namespace CustomDancePlayer
                     audioSource.volume = 0f;
                 }
                 followerMuted = true;
-            }
-        }
-
-        public void RescanMods()
-        {
-            bool wasPlaying = isPlaying;
-            string sid = GetCurrentStableId();
-            float t = GetPlaybackTime();
-
-            LoadAllSources();
-            BuildListUI();
-
-            if (wasPlaying && !string.IsNullOrEmpty(sid))
-            {
-                int i = entries.FindIndex(e => string.Equals(e.stableId, sid, StringComparison.OrdinalIgnoreCase));
-                if (i >= 0)
-                {
-                    PlayIndex(i);
-                    if (audioSource != null && audioSource.clip != null)
-                        audioSource.time = Mathf.Clamp(t, 0f, audioSource.clip.length);
-                }
             }
         }
 

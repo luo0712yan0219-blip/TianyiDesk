@@ -68,13 +68,14 @@ public class UniversalBlendshapes : MonoBehaviour
 
     private void LateUpdate()
     {
+        TianyiSinging.Perform(this);
         float now = Time.time;
         float dt = Time.deltaTime;
 
         for (int i = 0; i < keys.Length; i++)
         {
             string key = keys[i];
-            float input = valueCache[i] = GetInputValue(i);
+            float input = valueCache[i] = TianyiSinging.Vowel(GetInputValue(i),i,this);
             UpdateState(key, input, now, dt);
         }
 

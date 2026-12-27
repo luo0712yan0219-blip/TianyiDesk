@@ -187,7 +187,7 @@ namespace Utils
                     }
                     else
                     {
-                        WinAPI.AppendMenu(hMenu, MF_STRING, commandId, entry.Item1);
+                        WinAPI.AppendMenu(hMenu, MF_STRING, commandId, TianyiTrayLabels.Display(entry.Item1));
                         MenuActions[entry.Item1] = entry.Item2;
                         ActionMappings[commandId] = entry.Item1;
                         commandId++;

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Localization.Settings;
 using System;
 using System.Collections;
@@ -53,7 +53,7 @@ public class AvatarRandomMessages : MonoBehaviour
 
     [SerializeField] private string inspectorEvent;
 
-    private LLMUnitySamples.Bubble activeBubble;
+    private MateUI.Bubble activeBubble;
     private Coroutine streamCoroutine;
     private Coroutine despawnCoroutine;
     private Coroutine loopCoroutine;
@@ -161,7 +161,7 @@ public class AvatarRandomMessages : MonoBehaviour
         if (chatContainer == null || msg == null) return;
         RemoveBubble();
 
-        var ui = new LLMUnitySamples.BubbleUI
+        var ui = new MateUI.BubbleUI
         {
             sprite = bubbleSprite,
             font = font,
@@ -178,7 +178,7 @@ public class AvatarRandomMessages : MonoBehaviour
 
         string finalText = ResolveText(msg);
 
-        activeBubble = new LLMUnitySamples.Bubble(chatContainer, ui, "RandomBubble", "");
+        activeBubble = new MateUI.Bubble(chatContainer, ui, "RandomBubble", "");
         var img = activeBubble.GetRectTransform().GetComponentInChildren<Image>(true);
         if (img != null && bubbleMaterial != null) img.material = bubbleMaterial;
 

@@ -56,7 +56,7 @@ public class AvatarAnimatorController : MonoBehaviour
         soundCheckCoroutine = StartCoroutine(CheckSoundContinuously());
     }
 
-    void OnDisable() => CleanupAudioResources();
+    void OnDisable() { TianyiSinging.Release(this); CleanupAudioResources(); }
     void OnDestroy() => CleanupAudioResources();
     void OnApplicationQuit() => CleanupAudioResources();
 
@@ -68,7 +68,7 @@ public class AvatarAnimatorController : MonoBehaviour
 
     void CheckForSound()
     {
-        if (MenuActions.IsMovementBlocked() || !enableDancing)
+        if (TianyiDance.BlockMusic(this) || !enableDancing)
         {
             if (isDancing) SetDancing(false);
             return;
@@ -86,7 +86,7 @@ public class AvatarAnimatorController : MonoBehaviour
     {
         isDancing = true;
         danceTimer = 0f;
-        danceState = Random.Range(0, DANCE_CLIP_COUNT);
+        danceState = TianyiDance.PickStart(0, DANCE_CLIP_COUNT, this);
         animator.SetBool(isDancingParam, true);
         animator.SetFloat(danceIndexParam, danceState);
     }
@@ -134,8 +134,9 @@ public class AvatarAnimatorController : MonoBehaviour
 
     void Update()
     {
-        animator.SetFloat(isFemaleParam, enableHusbandoMode ? 0f : 1f);
-        animator.SetFloat(isMaleParam, enableHusbandoMode ? 1f : 0f);
+        if (TianyiDance.Preview(this)) return;
+        animator.SetFloat(isFemaleParam, TianyiDance.UseHusbando(this) ? 0f : 1f);
+        animator.SetFloat(isMaleParam, TianyiDance.UseHusbando(this) ? 1f : 0f);
 
         if (BlockDraggingOverride || MenuActions.IsMovementBlocked() || TutorialMenu.IsActive)
         {
@@ -179,8 +180,8 @@ public class AvatarAnimatorController : MonoBehaviour
             if (danceTimer > DANCE_SWITCH_TIME)
             {
                 danceTimer = 0f;
-                int nextDance = (danceState + 1) % DANCE_CLIP_COUNT;
-                if (nextDance == 0) animator.SetFloat(danceIndexParam, 0);
+                int nextDance = TianyiDance.Advance(danceState + 1, DANCE_CLIP_COUNT, this);
+                if (!TianyiDance.Blend(nextDance, this)) animator.SetFloat(danceIndexParam, nextDance);
                 else
                 {
                     if (danceTransitionCoroutine != null) StopCoroutine(danceTransitionCoroutine);

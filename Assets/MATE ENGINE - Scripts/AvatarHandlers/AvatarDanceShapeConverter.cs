@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -122,7 +122,6 @@ namespace CustomDancePlayer
             if (vrmLoader != null)
             {
                 model = vrmLoader.GetCurrentModel();
-                if (model == null || !model.activeInHierarchy) model = vrmLoader.mainModel;
             }
             if (model == null)
             {

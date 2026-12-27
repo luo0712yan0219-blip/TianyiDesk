@@ -12,7 +12,6 @@ public class SettingsHandlerToggles : MonoBehaviour
     public Toggle bloomToggle;
     public Toggle dayNightToggle;
     public Toggle enableWindowSittingToggle;
-    public Toggle enableDiscordRPCToggle;
     public Toggle enableHandHoldingToggle;
     public Toggle ambientOcclusionToggle;
     public Toggle enableIKToggle;
@@ -20,9 +19,7 @@ public class SettingsHandlerToggles : MonoBehaviour
     public Toggle enableRandomMessagesToggle;
     public Toggle enableHusbandoModeToggle;
     public Toggle enableAutoMemoryTrimToggle;
-    public Toggle enableMinecraftMessagesToggle;
     public Toggle enableFeedSystemToggle;
-    public Toggle enableRandomAvatarToggle;
     public Toggle enableLocomotionToggle;
 
     [Header("External Objects")]
@@ -47,7 +44,6 @@ public class SettingsHandlerToggles : MonoBehaviour
         bloomToggle?.onValueChanged.AddListener(OnBloomChanged);
         dayNightToggle?.onValueChanged.AddListener(OnDayNightChanged);
         enableWindowSittingToggle?.onValueChanged.AddListener(OnEnableWindowSittingChanged);
-        enableDiscordRPCToggle?.onValueChanged.AddListener(OnEnableDiscordRPCChanged);
         enableHandHoldingToggle?.onValueChanged.AddListener(OnEnableHandHoldingChanged);
         ambientOcclusionToggle?.onValueChanged.AddListener(OnAmbientOcclusionChanged);
         enableIKToggle?.onValueChanged.AddListener(OnEnableIKChanged);
@@ -55,9 +51,7 @@ public class SettingsHandlerToggles : MonoBehaviour
         enableRandomMessagesToggle?.onValueChanged.AddListener(OnEnableRandomMessagesChanged);
         enableHusbandoModeToggle?.onValueChanged.AddListener(OnEnableHusbandoModeChanged);
         enableAutoMemoryTrimToggle?.onValueChanged.AddListener(OnEnableAutoMemoryTrimChanged);
-        enableMinecraftMessagesToggle?.onValueChanged.AddListener(OnEnableMinecraftMessagesChanged);
         enableFeedSystemToggle?.onValueChanged.AddListener(OnEnableFeedSystemChanged);
-        enableRandomAvatarToggle?.onValueChanged.AddListener(OnEnableRandomAvatarChanged);
         enableLocomotionToggle?.onValueChanged.AddListener(OnEnableLocomotionChanged);
         LoadSettings();
         ApplySettings();
@@ -72,7 +66,6 @@ public class SettingsHandlerToggles : MonoBehaviour
     private void OnBloomChanged(bool v) { SaveLoadHandler.Instance.data.bloom = v; ApplySettings(); Save(); }
     private void OnDayNightChanged(bool v) { SaveLoadHandler.Instance.data.dayNight = v; ApplySettings(); Save(); }
     private void OnEnableWindowSittingChanged(bool v) { SaveLoadHandler.Instance.data.enableWindowSitting = v; ApplySettings(); if (!v) { var handlers = FindObjectsByType<AvatarWindowHandler>(FindObjectsInactive.Include, FindObjectsSortMode.None); foreach (var handler in handlers) handler.ForceExitWindowSitting(); } Save(); }
-    private void OnEnableDiscordRPCChanged(bool v) { SaveLoadHandler.Instance.data.enableDiscordRPC = v; ApplySettings(); Save(); }
     private void OnEnableHandHoldingChanged(bool v) { SaveLoadHandler.Instance.data.enableHandHolding = v; ApplySettings(); Save(); }
     private void OnAmbientOcclusionChanged(bool v) { SaveLoadHandler.Instance.data.ambientOcclusion = v; ApplySettings(); Save(); }
     private void OnEnableIKChanged(bool v) { SaveLoadHandler.Instance.data.enableIK = v; ApplySettings(); Save(); }
@@ -90,19 +83,12 @@ public class SettingsHandlerToggles : MonoBehaviour
         ApplySettings();
         Save();
     }
-    private void OnEnableMinecraftMessagesChanged(bool v)
-    {
-        SaveLoadHandler.Instance.data.enableMinecraftMessages = v;
-        ApplySettings();
-        Save();
-    }
     private void OnEnableFeedSystemChanged(bool v)
     {
         SaveLoadHandler.Instance.data.enableFeedSystem = v;
         ApplySettings();
         Save();
     }
-    private void OnEnableRandomAvatarChanged(bool v) { SaveLoadHandler.Instance.data.enableRandomAvatar = v; Save(); }
     private void OnEnableLocomotionChanged(bool v) { SaveLoadHandler.Instance.data.enableLocomotion = v; ApplySettings(); Save(); }
 
     #endregion
@@ -117,7 +103,6 @@ public class SettingsHandlerToggles : MonoBehaviour
         bloomToggle?.SetIsOnWithoutNotify(data.bloom);
         dayNightToggle?.SetIsOnWithoutNotify(data.dayNight);
         enableWindowSittingToggle?.SetIsOnWithoutNotify(data.enableWindowSitting);
-        enableDiscordRPCToggle?.SetIsOnWithoutNotify(data.enableDiscordRPC);
         enableHandHoldingToggle?.SetIsOnWithoutNotify(data.enableHandHolding);
         ambientOcclusionToggle?.SetIsOnWithoutNotify(data.ambientOcclusion);
         enableIKToggle?.SetIsOnWithoutNotify(data.enableIK);
@@ -125,9 +110,7 @@ public class SettingsHandlerToggles : MonoBehaviour
         enableRandomMessagesToggle?.SetIsOnWithoutNotify(data.enableRandomMessages);
         enableHusbandoModeToggle?.SetIsOnWithoutNotify(data.enableHusbandoMode);
         enableAutoMemoryTrimToggle?.SetIsOnWithoutNotify(data.enableAutoMemoryTrim);
-        enableMinecraftMessagesToggle?.SetIsOnWithoutNotify(data.enableMinecraftMessages);
         enableFeedSystemToggle?.SetIsOnWithoutNotify(SaveLoadHandler.Instance.data.enableFeedSystem);
-        enableRandomAvatarToggle?.SetIsOnWithoutNotify(SaveLoadHandler.Instance.data.enableRandomAvatar);
         enableLocomotionToggle?.SetIsOnWithoutNotify(data.enableLocomotion);
         ApplySettings();
     }
@@ -182,11 +165,6 @@ public class SettingsHandlerToggles : MonoBehaviour
             currentParticleHandler.featureEnabled = data.enableParticles;
             currentParticleHandler.enabled = data.enableParticles;
         }
-        PetVoiceReactionHandler.GlobalHoverObjectsEnabled = data.enableParticles;
-
-        foreach (var amm in Resources.FindObjectsOfTypeAll<AvatarMinecraftMessages>())
-            amm.enableMinecraftMessages = data.enableMinecraftMessages;
-
         foreach (var loco in Resources.FindObjectsOfTypeAll<AvatarLocomotionController>())
             loco.EnableLocomotion = data.enableLocomotion;
 
@@ -201,7 +179,6 @@ public class SettingsHandlerToggles : MonoBehaviour
         bloomToggle?.SetIsOnWithoutNotify(false);
         dayNightToggle?.SetIsOnWithoutNotify(true);
         enableWindowSittingToggle?.SetIsOnWithoutNotify(false);
-        enableDiscordRPCToggle?.SetIsOnWithoutNotify(true);
         enableHandHoldingToggle?.SetIsOnWithoutNotify(true);
         ambientOcclusionToggle?.SetIsOnWithoutNotify(false);
         enableIKToggle?.SetIsOnWithoutNotify(true);
@@ -209,9 +186,7 @@ public class SettingsHandlerToggles : MonoBehaviour
         enableRandomMessagesToggle?.SetIsOnWithoutNotify(false);
         enableHusbandoModeToggle?.SetIsOnWithoutNotify(false);
         enableAutoMemoryTrimToggle?.SetIsOnWithoutNotify(false);
-        enableMinecraftMessagesToggle?.SetIsOnWithoutNotify(false);
         enableFeedSystemToggle?.SetIsOnWithoutNotify(false);
-        enableRandomAvatarToggle?.SetIsOnWithoutNotify(false);
         enableLocomotionToggle?.SetIsOnWithoutNotify(false);
         SaveLoadHandler.Instance.data.enableLocomotion = false;
 
@@ -224,7 +199,6 @@ public class SettingsHandlerToggles : MonoBehaviour
         data.bloom = false;
         data.dayNight = true;
         data.enableWindowSitting = false;
-        data.enableDiscordRPC = true;
         data.enableHandHolding = true;
         data.ambientOcclusion = false;
         data.enableIK = true;
@@ -233,7 +207,6 @@ public class SettingsHandlerToggles : MonoBehaviour
         data.enableHusbandoMode = false;
         data.enableAutoMemoryTrim = false;
         data.enableFeedSystem = false;
-        data.enableMinecraftMessages = false;
         SaveLoadHandler.Instance.SaveToDisk();
         ApplySettings();
     }

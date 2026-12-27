@@ -92,8 +92,7 @@ public class AvatarBigScreenScreenSaver : MonoBehaviour
                 avatarAnimator.SetBool("isBigScreenSaver", false);
                 inspectorEvent = "Screensaver ended by input";
 
-                bool isBigScreenAlarm = avatarAnimator.GetBool("isBigScreenAlarm");
-                if (clickDisablesBoth && !isBigScreenAlarm)
+                if (clickDisablesBoth)
                 {
                     avatarAnimator.SetBool("isBigScreen", false);
                     inspectorEvent = "Exited Screensaver & BigScreen by input";

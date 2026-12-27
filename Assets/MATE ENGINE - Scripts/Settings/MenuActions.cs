@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -9,7 +9,6 @@ public class MenuEntry
     public bool blockMovement = true;
     public bool blockHandTracking = false;
     public bool blockReaction = false;
-    public bool blockChibiMode = false;
 }
 
 public class MenuActions : MonoBehaviour
@@ -25,7 +24,6 @@ public class MenuActions : MonoBehaviour
     public bool radialBlockMovement = true;
     public bool radialBlockHandTracking = false;
     public bool radialBlockReaction = false;
-    public bool radialBlockChibiMode = false;
     public KeyCode radialMenuKey = KeyCode.F1;
     public bool radialDraggingBlocks = true;
 
@@ -61,6 +59,7 @@ public class MenuActions : MonoBehaviour
 
     void Start()
     {
+        TianyiSkin.Attach(this);
         if (radialMenuObject != null)
         {
             radialMenu = radialMenuObject.GetComponent<Xamin.CircleSelector>();
@@ -256,21 +255,6 @@ public class MenuActions : MonoBehaviour
             var list = inst.menuEntries;
             for (int j = 0; j < list.Count; j++)
                 if (list[j].menu && list[j].menu.activeInHierarchy && list[j].blockReaction)
-                    return true;
-        }
-        return false;
-    }
-
-    public static bool IsChibiModeBlocked()
-    {
-        for (int i = 0; i < Instances.Count; i++)
-        {
-            var inst = Instances[i];
-            if (inst == null) continue;
-            if (inst.IsRadialOpen() && inst.radialBlockChibiMode) return true;
-            var list = inst.menuEntries;
-            for (int j = 0; j < list.Count; j++)
-                if (list[j].menu && list[j].menu.activeInHierarchy && list[j].blockChibiMode)
                     return true;
         }
         return false;

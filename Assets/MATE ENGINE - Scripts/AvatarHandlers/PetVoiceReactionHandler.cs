@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -22,11 +22,7 @@ public class PetVoiceReactionHandler : MonoBehaviour
         public string faceAnimationState;
         public string faceAnimationLayer;
         public string faceAnimationParameter;
-        public bool enableHoverObject;
-        public bool bindHoverObjectToBone;
         public bool enableLayeredSound;
-        public GameObject hoverObject;
-        [Range(0.1f, 10f)] public float despawnAfterSeconds = 5f;
         public List<AudioClip> layeredVoiceClips = new List<AudioClip>();
         [HideInInspector] public bool wasHovering;
         [HideInInspector] public Transform bone;
@@ -59,9 +55,6 @@ public class PetVoiceReactionHandler : MonoBehaviour
         [HideInInspector] public float patCooldownUntil;
     }
 
-    class HoverInstance { public GameObject obj; public float despawnTime; }
-
-    public static bool GlobalHoverObjectsEnabled = true;
     public Animator avatarAnimator;
     public List<VoiceRegion> regions = new List<VoiceRegion>();
     public AudioSource voiceAudioSource;
@@ -79,7 +72,6 @@ public class PetVoiceReactionHandler : MonoBehaviour
     bool _hwndCached;
 
     Camera cachedCamera;
-    readonly Dictionary<VoiceRegion, List<HoverInstance>> pool = new Dictionary<VoiceRegion, List<HoverInstance>>();
     bool hasSetup;
 
     static readonly int isMaleHash = Animator.StringToHash("isMale");
@@ -138,23 +130,6 @@ public class PetVoiceReactionHandler : MonoBehaviour
             region.faceLayerIndex = GetLayerIndexByName(region.faceAnimationLayer);
             region.hasHoverBool = !string.IsNullOrEmpty(region.hoverAnimationParameter) && boolParams.Contains(Animator.StringToHash(region.hoverAnimationParameter));
             region.hasFaceBool = !string.IsNullOrEmpty(region.faceAnimationParameter) && boolParams.Contains(Animator.StringToHash(region.faceAnimationParameter));
-
-            if (region.enableHoverObject && region.hoverObject)
-            {
-                var list = new List<HoverInstance>();
-                for (int k = 0; k < 4; k++)
-                {
-                    var clone = Instantiate(region.hoverObject);
-                    if (region.bindHoverObjectToBone && region.bone)
-                    {
-                        clone.transform.SetParent(region.bone, false);
-                        clone.transform.localPosition = Vector3.zero;
-                    }
-                    clone.SetActive(false);
-                    list.Add(new HoverInstance { obj = clone, despawnTime = -1f });
-                }
-                pool[region] = list;
-            }
         }
 
         if (cachedBigScreen == null)
@@ -222,28 +197,6 @@ public class PetVoiceReactionHandler : MonoBehaviour
                     region.wasHovering = true;
                     TriggerAnim(region, true);
                     PlayRandomVoice(region);
-
-                    if (GlobalHoverObjectsEnabled && region.enableHoverObject && region.hoverObject != null)
-                    {
-                        var list = pool[region];
-                        HoverInstance chosen = null;
-                        for (int i = 0; i < list.Count; i++)
-                            if (!list[i].obj.activeSelf) { chosen = list[i]; break; }
-                        if (chosen == null)
-                        {
-                            float oldest = float.MaxValue;
-                            for (int i = 0; i < list.Count; i++)
-                                if (list[i].despawnTime < oldest) { oldest = list[i].despawnTime; chosen = list[i]; }
-                        }
-                        if (chosen != null)
-                        {
-                            if (!region.bindHoverObjectToBone)
-                                chosen.obj.transform.position = world;
-                            chosen.obj.SetActive(false);
-                            chosen.obj.SetActive(true);
-                            chosen.despawnTime = Time.time + region.despawnAfterSeconds;
-                        }
-                    }
                 }
             }
             else if ((!hovering || anyBlocked || !genderAllowed) && region.wasHovering)
@@ -254,20 +207,6 @@ public class PetVoiceReactionHandler : MonoBehaviour
 
             if (!hovering || anyBlocked)
                 ResetPat(region);
-        }
-
-        foreach (var region in regions)
-        {
-            if (!region.enableHoverObject || !pool.ContainsKey(region)) continue;
-            var list = pool[region];
-            for (int i = 0; i < list.Count; i++)
-            {
-                if (list[i].obj.activeSelf && Time.time >= list[i].despawnTime)
-                {
-                    list[i].obj.SetActive(false);
-                    list[i].despawnTime = -1f;
-                }
-            }
         }
     }
 
